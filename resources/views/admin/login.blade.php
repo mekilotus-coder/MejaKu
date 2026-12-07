@@ -23,7 +23,7 @@
             <div class="form-check mb-3"><input class="form-check-input" type="checkbox" name="ingat" id="ingat" value="1"><label class="form-check-label" for="ingat">Ingat saya</label></div>
             <button class="btn btn-brand w-100">Masuk</button>
         </form>
-        <a href="{{ route('home') }}" class="small text-center mt-3">Kembali ke halaman menu</a>
+        <a href="{{ config('resto.pelanggan_url') }}" target="_blank" rel="noopener" class="small text-center mt-3">Buka halaman pelanggan</a>
     </div>
 </div>
 @include('partials.scripts')

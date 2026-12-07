@@ -29,6 +29,11 @@
                                 <a href="{{ route('admin.pesanan.detail', $p) }}">{{ $p->nama }}</a>
                                 <span class="d-block {{ $p->duduk_pada->diffInMinutes(now()) > config('resto.durasi_menit') ? 'text-danger fw-bold' : '' }}">Duduk sejak {{ $p->duduk_pada->format('H:i') }}</span>
                             @endforeach
+                            @if ($m->status === 'tersedia')
+                                @foreach ($menungguDiTempat->where('meja_id', $m->id) as $pm)
+                                    <a href="{{ route('admin.pesanan.detail', $pm) }}" class="d-block text-warning-emphasis fw-semibold">Scan QR: {{ $pm->nama }}</a>
+                                @endforeach
+                            @endif
                         </div>
                         @if ($m->status === 'penuh')
                             <form method="post" action="{{ route('admin.meja.kosongkan', $m) }}" data-konfirmasi="Kosongkan meja {{ $m->nomor }}?">@csrf<button class="btn btn-sm btn-danger w-100">Kosongkan Meja</button></form>

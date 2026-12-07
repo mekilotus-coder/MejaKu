@@ -3,7 +3,6 @@
 namespace App\Providers;
 
 use App\Models\Pesanan;
-use App\Support\Keranjang;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\URL;
@@ -26,7 +25,6 @@ class AppServiceProvider extends ServiceProvider
         Paginator::useBootstrapFive();
         Carbon::setLocale('id');
 
-        View::composer('layouts.app', fn ($view) => $view->with('jumlahKeranjang', app(Keranjang::class)->jumlah()));
         View::composer('layouts.admin', function ($view) {
             $view->with([
                 'idPesananTerakhir' => (int) Pesanan::max('id'),

@@ -39,7 +39,7 @@ class Meja extends Model
 
     public function tautanQr(): string
     {
-        return route('makan-ditempat.tampil', $this->kode_qr);
+        return config('resto.pelanggan_url').'/meja/'.$this->kode_qr;
     }
 
     public function svgQr(int $ukuran = 220): string

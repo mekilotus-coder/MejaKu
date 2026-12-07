@@ -11,4 +11,6 @@ return [
     'min_reservasi_menit' => 30,
     'maks_hari_reservasi' => 30,
     'maks_qty' => 50,
+    'pelanggan_url' => rtrim(env('PELANGGAN_URL', 'http://localhost:8001'), '/'),
+    'pelanggan_storage_path' => env('PELANGGAN_STORAGE_PATH', base_path('../mejaku-pelanggan/storage/app/private')),
 ];

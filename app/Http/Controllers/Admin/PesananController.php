@@ -163,9 +163,20 @@ class PesananController extends Controller
 
     public function bukti(Pesanan $pesanan)
     {
-        abort_unless($pesanan->bukti_bayar && Storage::disk('local')->exists($pesanan->bukti_bayar), 404);
+        if (! $pesanan->bukti_bayar) {
+            abort(404);
+        }
 
-        return Storage::disk('local')->response($pesanan->bukti_bayar);
+        if (Storage::disk('local')->exists($pesanan->bukti_bayar)) {
+            return Storage::disk('local')->response($pesanan->bukti_bayar);
+        }
+
+        $basePath = realpath((string) config('resto.pelanggan_storage_path'));
+        $filePath = $basePath ? realpath($basePath.DIRECTORY_SEPARATOR.$pesanan->bukti_bayar) : false;
+
+        abort_unless($basePath && $filePath && str_starts_with($filePath, $basePath.DIRECTORY_SEPARATOR) && is_file($filePath), 404);
+
+        return response()->file($filePath);
     }
 
     public function struk(Pesanan $pesanan)

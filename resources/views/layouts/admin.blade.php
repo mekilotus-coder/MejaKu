@@ -39,7 +39,7 @@
             </nav>
             <hr>
             <div class="small text-white-50 mb-2">{{ auth()->user()->name }}</div>
-            <a class="btn btn-sm btn-outline-light mb-2" href="{{ route('home') }}" target="_blank">Lihat halaman pelanggan</a>
+            <a class="btn btn-sm btn-outline-light mb-2" href="{{ config('resto.pelanggan_url') }}" target="_blank" rel="noopener">Lihat halaman pelanggan</a>
             <a class="btn btn-sm btn-outline-light mb-2" href="{{ route('admin.sandi') }}">Ganti username &amp; kata sandi</a>
             <form method="post" action="{{ route('admin.logout') }}" data-konfirmasi="Keluar dari akun kasir?">
                 @csrf
