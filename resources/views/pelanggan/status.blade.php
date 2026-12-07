@@ -26,7 +26,7 @@
                 <dt class="col-5">Nama</dt><dd class="col-7">{{ $pesanan->nama }}</dd>
                 <dt class="col-5">Jenis</dt><dd class="col-7">{{ $pesanan->tipe_label }}</dd>
                 <dt class="col-5">Jadwal</dt><dd class="col-7">{{ $pesanan->waktu->translatedFormat('l, d F Y H:i') }}</dd>
-                <dt class="col-5">Meja</dt><dd class="col-7">{{ $pesanan->meja->nomor }} ({{ $pesanan->jumlah_tamu }} tamu)</dd>
+                <dt class="col-5">Meja</dt><dd class="col-7">{{ $pesanan->meja->nomor }}@if ($pesanan->jumlah_tamu) ({{ $pesanan->jumlah_tamu }} tamu)@endif</dd>
                 @if ($pesanan->catatan)<dt class="col-5">Catatan</dt><dd class="col-7">{{ $pesanan->catatan }}</dd>@endif
             </dl>
         </div>

@@ -38,25 +38,20 @@
         <input type="hidden" name="token" value="{{ $token }}">
 
         <div class="dinein-layout">
-            {{-- 1. Data Tamu (Nama, Nomor WhatsApp, Jumlah Tamu) --}}
+            {{-- 1. Data Tamu (Nama, Nomor WhatsApp opsional) --}}
             <div class="dinein-tamu">
                 <div class="card card-body">
                     <h2 class="h6 fw-bold mb-2"><i class="bi bi-person-lines-fill me-1 text-brand"></i>Data Tamu (Meja {{ $meja->nomor }})</h2>
                     <div class="row g-2 g-md-3">
-                        <div class="col-12 col-md-5">
+                        <div class="col-12 col-md-6">
                             <label class="form-label small mb-1" for="nama">Nama <span class="text-danger">*</span></label>
                             <input type="text" id="nama" name="nama" class="form-control @error('nama') is-invalid @enderror" value="{{ old('nama') }}" required minlength="3" maxlength="60" placeholder="Nama pemesan" autocomplete="name">
                             <div class="invalid-feedback">@error('nama'){{ $message }}@else Nama minimal 3 huruf. @enderror</div>
                         </div>
-                        <div class="col-7 col-md-4">
-                            <label class="form-label small mb-1" for="no_wa">Nomor WhatsApp <span class="text-danger">*</span></label>
-                            <input type="tel" id="no_wa" name="no_wa" class="form-control @error('no_wa') is-invalid @enderror" value="{{ old('no_wa') }}" required inputmode="numeric" pattern="08[0-9]{8,11}" maxlength="20" placeholder="08xxxxxxxxxx" autocomplete="tel">
+                        <div class="col-12 col-md-6">
+                            <label class="form-label small mb-1" for="no_wa">Nomor WhatsApp <span class="text-muted">(opsional)</span></label>
+                            <input type="tel" id="no_wa" name="no_wa" class="form-control @error('no_wa') is-invalid @enderror" value="{{ old('no_wa') }}" inputmode="numeric" pattern="08[0-9]{8,11}" maxlength="20" placeholder="08xxxxxxxxxx (opsional)" autocomplete="tel">
                             <div class="invalid-feedback">@error('no_wa'){{ $message }}@else Awali dengan 08, 10-13 angka. @enderror</div>
-                        </div>
-                        <div class="col-5 col-md-3">
-                            <label class="form-label small mb-1" for="jumlah_tamu">Jumlah tamu <span class="text-danger">*</span></label>
-                            <input type="number" id="jumlah_tamu" name="jumlah_tamu" class="form-control @error('jumlah_tamu') is-invalid @enderror" value="{{ old('jumlah_tamu', min(2, $meja->kapasitas)) }}" min="1" max="{{ $meja->kapasitas }}" required>
-                            <div class="invalid-feedback">@error('jumlah_tamu'){{ $message }}@else Maksimal {{ $meja->kapasitas }} tamu. @enderror</div>
                         </div>
                     </div>
                 </div>
@@ -158,5 +153,5 @@
 @endsection
 
 @push('scripts')
-<script src="{{ asset('assets/js/makan-di-tempat.js') }}?v=2"></script>
+<script src="{{ asset('assets/js/makan-di-tempat.js') }}?v=3"></script>
 @endpush

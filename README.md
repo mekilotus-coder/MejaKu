@@ -15,8 +15,8 @@ php# MejaKu - Panduan Pemasangan
 
 - Pelanggan : http://localhost:8000
 - Kasir : http://localhost:8000/login
-- Email : admin@mejaku.test
-- Password : mejaku123 (segera ganti lewat menu "Ganti kata sandi")
+- Username : admin
+- Password : mejaku123 (segera ganti lewat menu "Ganti username & kata sandi")
 
 ## Alur
 

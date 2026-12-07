@@ -10,8 +10,11 @@ class UserSeeder extends Seeder
     public function run(): void
     {
         User::firstOrCreate(
-            ['email' => config('admin.email')],
-            ['name' => 'Kasir MejaKu', 'password' => config('admin.password')]
+            ['username' => config('admin.username')],
+            [
+                'name' => 'Kasir MejaKu',
+                'password' => config('admin.password'),
+            ]
         );
     }
 }

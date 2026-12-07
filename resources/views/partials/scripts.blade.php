@@ -10,5 +10,5 @@
 <script>
     window.pesanFlash = {{ \Illuminate\Support\Js::from($pesanFlash) }};
 </script>
-<script src="{{ asset('assets/js/app.js') }}?v=2"></script>
+<script src="{{ asset('assets/js/app.js') }}?v=4"></script>
 @stack('scripts')

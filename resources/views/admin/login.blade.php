@@ -13,8 +13,8 @@
         </div>
         <form method="post" action="{{ route('login') }}">
             @csrf
-            <label class="form-label" for="email">Email</label>
-            <input type="email" id="email" name="email" class="form-control mb-3" value="{{ old('email') }}" required autofocus autocomplete="username">
+            <label class="form-label" for="username">Username</label>
+            <input type="text" id="username" name="username" class="form-control mb-3" value="{{ old('username') }}" required autofocus autocomplete="username">
             <label class="form-label" for="password">Kata sandi</label>
             <div class="input-group mb-3">
                 <input type="password" id="password" name="password" class="form-control" required autocomplete="current-password">

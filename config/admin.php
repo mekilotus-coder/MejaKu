@@ -1,6 +1,6 @@
 <?php
 
 return [
-    'email' => env('ADMIN_EMAIL', 'admin@mejaku.test'),
+    'username' => env('ADMIN_USERNAME', 'admin'),
     'password' => env('ADMIN_PASSWORD', 'mejaku123'),
 ];

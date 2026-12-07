@@ -42,12 +42,6 @@ class MakanDiTempatController extends Controller
         $pesanan = DB::transaction(function () use ($request, $meja, $itemTerpilih, $waktu) {
             $terkunci = Meja::lockForUpdate()->findOrFail($meja->id);
 
-            if ($request->validated('jumlah_tamu') > $terkunci->kapasitas) {
-                throw ValidationException::withMessages([
-                    'jumlah_tamu' => "Meja {$terkunci->nomor} hanya untuk {$terkunci->kapasitas} orang.",
-                ]);
-            }
-
             if ($this->sedangTerisi($terkunci)) {
                 throw ValidationException::withMessages([
                     'meja' => "Meja {$terkunci->nomor} sedang terisi. Silakan hubungi kasir.",
@@ -78,7 +72,7 @@ class MakanDiTempatController extends Controller
             })->values();
 
             $pesanan = Pesanan::create([
-                ...$request->safe()->only(['nama', 'no_wa', 'jumlah_tamu', 'catatan']),
+                ...$request->safe()->only(['nama', 'no_wa', 'catatan']),
                 'tipe' => 'di_tempat',
                 'meja_id' => $terkunci->id,
                 'kode' => Pesanan::buatKode(),

@@ -13,7 +13,7 @@
         ['admin.penjualan', 'admin.penjualan*', 'bar-chart', 'Penjualan'],
     ];
 @endphp
-<header class="navbar navbar-dark bg-dark d-lg-none sticky-top px-3 d-print-none">
+<header class="navbar navbar-dark bg-brand d-lg-none sticky-top px-3 d-print-none">
     <span class="navbar-brand fw-bold">MejaKu Kasir</span>
     <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#sisi" aria-label="Buka menu"><span class="navbar-toggler-icon"></span></button>
 </header>
@@ -40,7 +40,7 @@
             <hr>
             <div class="small text-white-50 mb-2">{{ auth()->user()->name }}</div>
             <a class="btn btn-sm btn-outline-light mb-2" href="{{ route('home') }}" target="_blank">Lihat halaman pelanggan</a>
-            <a class="btn btn-sm btn-outline-light mb-2" href="{{ route('admin.sandi') }}">Ganti kata sandi</a>
+            <a class="btn btn-sm btn-outline-light mb-2" href="{{ route('admin.sandi') }}">Ganti username &amp; kata sandi</a>
             <form method="post" action="{{ route('admin.logout') }}" data-konfirmasi="Keluar dari akun kasir?">
                 @csrf
                 <button class="btn btn-sm btn-danger w-100">Keluar</button>

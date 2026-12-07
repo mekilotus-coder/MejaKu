@@ -14,7 +14,9 @@
                     </td>
                     <td data-label="Pelanggan">
                         <strong>{{ $pesanan->nama }}</strong>
-                        <div class="small text-muted">{{ $pesanan->no_wa }}</div>
+                        @if ($pesanan->no_wa)
+                            <div class="small text-muted">{{ $pesanan->no_wa }}</div>
+                        @endif
                     </td>
                     <td data-label="Pesanan">
                         <div class="small">
@@ -32,7 +34,9 @@
                     </td>
                     <td data-label="Meja">
                         <strong>{{ $pesanan->meja->nomor }}</strong>
-                        <div class="small text-muted">{{ $pesanan->jumlah_tamu }} tamu</div>
+                        @if ($pesanan->jumlah_tamu)
+                            <div class="small text-muted">{{ $pesanan->jumlah_tamu }} tamu</div>
+                        @endif
                     </td>
                     <td data-label="Total" class="text-nowrap">{{ rupiah($pesanan->total) }}</td>
                     <td data-label="Status">@include('partials.lencana')</td>

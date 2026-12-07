@@ -22,9 +22,11 @@ class MakanDiTempatRequest extends FormRequest
             }
         }
 
+        $noWa = NomorWa::rapikan($this->input('no_wa'));
+
         $this->merge([
             'nama' => trim(preg_replace('/\s+/', ' ', (string) $this->input('nama'))),
-            'no_wa' => NomorWa::rapikan($this->input('no_wa')),
+            'no_wa' => $noWa !== '' ? $noWa : null,
             'items' => $items,
         ]);
     }
@@ -33,8 +35,7 @@ class MakanDiTempatRequest extends FormRequest
     {
         return [
             'nama' => ['required', 'string', 'min:3', 'max:60', "regex:/^[\pL .'\-]+$/u"],
-            'no_wa' => ['required', 'regex:/^08\d{8,11}$/'],
-            'jumlah_tamu' => ['required', 'integer', 'min:1', 'max:50'],
+            'no_wa' => ['nullable', 'regex:/^08\d{8,11}$/'],
             'items' => ['required', 'array'],
             'items.*' => ['integer', 'min:0', 'max:'.config('resto.maks_qty')],
             'catatan' => ['nullable', 'string', 'max:255'],

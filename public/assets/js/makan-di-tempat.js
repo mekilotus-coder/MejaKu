@@ -35,7 +35,7 @@
             input.value = qty;
 
             const kartu = input.closest('.kartu-menu');
-            if (kartu) kartu.classList.toggle('border-danger', qty > 0);
+            if (kartu) kartu.classList.toggle('border-primary', qty > 0);
 
             if (qty > 0) {
                 const id = input.dataset.id;
@@ -132,14 +132,16 @@
         }
 
         if (!form.checkValidity()) {
-            Swal.fire({ icon: 'warning', title: 'Data belum lengkap', text: 'Periksa kembali nama, nomor WhatsApp, jumlah tamu, dan persetujuan.', confirmButtonColor: MejaKu.warna });
+            Swal.fire({ icon: 'warning', title: 'Data belum lengkap', text: 'Periksa kembali nama, nomor WhatsApp (jika diisi), dan persetujuan.', confirmButtonColor: MejaKu.warna });
             return;
         }
+
+        const noWa = el('no_wa').value.trim();
 
         Swal.fire({
             title: 'Kirim pesanan Meja ' + aman(form.dataset.meja) + '?',
             icon: 'question',
-            html: 'Nama: <b>' + aman(el('nama').value) + '</b><br>WhatsApp: <b>' + aman(el('no_wa').value) + '</b><br>Jumlah tamu: <b>' + aman(el('jumlah_tamu').value) + ' orang</b><br>Total: <b>' + MejaKu.rupiah(total) + '</b>',
+            html: 'Nama: <b>' + aman(el('nama').value.trim()) + '</b><br>WhatsApp: <b>' + (noWa ? aman(noWa) : '-') + '</b><br>Total: <b>' + MejaKu.rupiah(total) + '</b>',
             showCancelButton: true,
             confirmButtonText: 'Ya, kirim',
             cancelButtonText: 'Periksa lagi',

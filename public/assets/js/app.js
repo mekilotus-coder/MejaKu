@@ -1,7 +1,7 @@
 (function () {
     'use strict';
 
-    const warna = '#b5472b';
+    const warna = '#0073cf';
     const toast = Swal.mixin({ toast: true, position: 'top', showConfirmButton: false, timer: 2500, timerProgressBar: true });
     const rupiah = (n) => 'Rp ' + Number(n).toLocaleString('id-ID');
     window.MejaKu = { toast, rupiah, warna };

@@ -12,11 +12,17 @@
                 <div class="mb-2">@include('partials.lencana') @if ($pesanan->terlambat)<span class="badge text-bg-danger">Lewat toleransi {{ config('resto.toleransi_menit') }} menit</span>@endif</div>
                 <dl class="row mb-0">
                     <dt class="col-sm-3">Pelanggan</dt><dd class="col-sm-9">{{ $pesanan->nama }}</dd>
-                    <dt class="col-sm-3">WhatsApp</dt><dd class="col-sm-9">{{ $pesanan->no_wa }}
-                        <a class="btn btn-sm btn-success ms-2" target="_blank" rel="noopener" href="{{ \App\Support\NomorWa::tautan($pesanan->no_wa, "Halo {$pesanan->nama}, pesanan {$pesanan->kode} di MejaKu berstatus: {$pesanan->status_label}.") }}"><i class="bi bi-whatsapp"></i> Kirim kabar</a></dd>
+                    <dt class="col-sm-3">WhatsApp</dt><dd class="col-sm-9">
+                        @if ($pesanan->no_wa)
+                            {{ $pesanan->no_wa }}
+                            <a class="btn btn-sm btn-success ms-2" target="_blank" rel="noopener" href="{{ \App\Support\NomorWa::tautan($pesanan->no_wa, "Halo {$pesanan->nama}, pesanan {$pesanan->kode} di MejaKu berstatus: {$pesanan->status_label}.") }}"><i class="bi bi-whatsapp"></i> Kirim kabar</a>
+                        @else
+                            <span class="text-muted">-</span>
+                        @endif
+                    </dd>
                     <dt class="col-sm-3">Jenis</dt><dd class="col-sm-9">{{ $pesanan->tipe_label }}</dd>
                     <dt class="col-sm-3">Jadwal</dt><dd class="col-sm-9">{{ $pesanan->waktu->translatedFormat('l, d F Y H:i') }}</dd>
-                    <dt class="col-sm-3">Meja</dt><dd class="col-sm-9">{{ $pesanan->meja->nomor }} ({{ $pesanan->jumlah_tamu }} tamu), status meja: {{ ucfirst($pesanan->meja->status) }}</dd>
+                    <dt class="col-sm-3">Meja</dt><dd class="col-sm-9">{{ $pesanan->meja->nomor }}@if ($pesanan->jumlah_tamu) ({{ $pesanan->jumlah_tamu }} tamu)@endif, status meja: {{ ucfirst($pesanan->meja->status) }}</dd>
                     <dt class="col-sm-3">Catatan</dt><dd class="col-sm-9">{{ $pesanan->catatan ?: '-' }}</dd>
                     @if ($pesanan->alasan)<dt class="col-sm-3">Alasan</dt><dd class="col-sm-9">{{ $pesanan->alasan }}</dd>@endif
                     @if ($pesanan->pembayaran === 'lunas')<dt class="col-sm-3">Dibayar</dt><dd class="col-sm-9">{{ strtoupper($pesanan->metode_bayar) }}, {{ rupiah($pesanan->uang_diterima) }} (kembalian {{ rupiah($pesanan->uang_diterima - $pesanan->total) }})</dd>@endif
