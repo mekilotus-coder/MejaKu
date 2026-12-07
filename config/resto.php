@@ -11,5 +11,4 @@ return [
     'min_reservasi_menit' => 30,
     'maks_hari_reservasi' => 30,
     'maks_qty' => 50,
-    'qr_base_url' => env('QR_BASE_URL'),
 ];

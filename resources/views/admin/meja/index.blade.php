@@ -5,34 +5,6 @@
     <a href="{{ route('admin.meja.create') }}" class="btn btn-brand"><i class="bi bi-plus-lg"></i> Tambah Meja</a>
 @endsection
 @section('konten')
-@php($hostQr = parse_url($baseUrlQr, PHP_URL_HOST))
-<div class="card card-body mb-3">
-    <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-3">
-        <div>
-            <div class="fw-bold mb-1">
-                <i class="bi bi-phone me-1 text-brand"></i>Alamat Server untuk Scan Barcode HP
-                @if (in_array(strtolower((string) $hostQr), ['localhost', '127.0.0.1', '::1'], true))
-                    <span class="badge text-bg-danger ms-1">Tidak bisa dibuka dari HP</span>
-                @else
-                    <span class="badge text-bg-success ms-1">Siap di-scan HP</span>
-                @endif
-            </div>
-            <div class="small text-muted">
-                Barcode saat ini mengarah ke: <code>{{ $baseUrlQr }}/meja/&lt;kode&gt;</code>
-                <br>Agar HP bisa membuka menu saat scan barcode: sambungkan HP &amp; komputer ke <strong>Wi-Fi yang sama</strong>, lalu jalankan server dengan <code>php artisan serve --host=0.0.0.0 --port=8000</code> (atau pakai Laragon/XAMPP).
-            </div>
-        </div>
-        <form method="post" action="{{ route('admin.meja.base-url') }}" class="d-flex flex-wrap gap-2 align-items-center">
-            @csrf
-            <input type="url" name="base_url" class="form-control form-control-sm" style="min-width: 240px;" value="{{ old('base_url', $baseUrlQr) }}" placeholder="http://{{ $ipLokal ?: '192.168.1.10' }}:8000">
-            <button type="submit" class="btn btn-sm btn-brand">Simpan URL</button>
-            @if ($pakaiOverride)
-                <button type="submit" name="reset" value="1" class="btn btn-sm btn-outline-secondary">Otomatis</button>
-            @endif
-        </form>
-    </div>
-</div>
-
 <div class="card">
     <div class="table-responsive">
         <table class="table align-middle mb-0 tabel-kartu">

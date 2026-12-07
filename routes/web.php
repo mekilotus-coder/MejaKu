@@ -66,7 +66,6 @@ Route::middleware('auth')->prefix('admin')->group(function () {
         Route::post('menu/{menu}/toggle', [Admin\MenuController::class, 'toggle'])->name('menu.toggle');
 
         Route::get('meja/barcode', [Admin\MejaController::class, 'cetakSemua'])->name('meja.cetak-semua');
-        Route::post('meja/base-url', [Admin\MejaController::class, 'aturBaseUrl'])->name('meja.base-url');
         Route::resource('meja', Admin\MejaController::class)->except('show')->parameters(['meja' => 'meja']);
         Route::get('meja/{meja}/barcode', [Admin\MejaController::class, 'barcode'])->name('meja.barcode');
         Route::get('meja/{meja}/barcode/unduh', [Admin\MejaController::class, 'unduhBarcode'])->name('meja.unduh-barcode');

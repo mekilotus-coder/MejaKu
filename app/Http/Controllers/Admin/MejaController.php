@@ -12,12 +12,7 @@ class MejaController extends Controller
 {
     public function index()
     {
-        return view('admin.meja.index', [
-            'meja' => Meja::withCount('pesanan')->orderBy('nomor')->get(),
-            'baseUrlQr' => Meja::dasarUrlQr(),
-            'ipLokal' => Meja::ipLokal(),
-            'pakaiOverride' => session()->has('qr_base_url'),
-        ]);
+        return view('admin.meja.index', ['meja' => Meja::withCount('pesanan')->orderBy('nomor')->get()]);
     }
 
     public function create()
@@ -78,25 +73,6 @@ class MejaController extends Controller
         $meja->update(['kode_qr' => Meja::buatKodeQr()]);
 
         return back()->with('sukses', "Barcode meja {$meja->nomor} berhasil dibuat ulang.");
-    }
-
-    public function aturBaseUrl(Request $request)
-    {
-        if ($request->boolean('reset') || trim((string) $request->input('base_url')) === '') {
-            session()->forget('qr_base_url');
-
-            return back()->with('sukses', 'URL barcode dikembalikan ke deteksi otomatis.');
-        }
-
-        $data = $request->validate([
-            'base_url' => ['required', 'url:http,https', 'max:150'],
-        ], [
-            'base_url.url' => 'Masukkan URL lengkap dengan http:// atau https:// (contoh: http://10.34.77.49:8000).',
-        ]);
-
-        session(['qr_base_url' => rtrim($data['base_url'], '/')]);
-
-        return back()->with('sukses', 'URL barcode berhasil diperbarui.');
     }
 
     public function penuhkan(Meja $meja)
