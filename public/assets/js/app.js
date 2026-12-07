@@ -180,7 +180,7 @@
         });
     }
 
-    // Notifikasi pesanan baru di dashboard
+    // Notifikasi pesanan baru di halaman admin kasir
     const pantau = document.getElementById('pantau');
     if (pantau) {
         const timer = setInterval(async () => {
@@ -195,6 +195,6 @@
                     if (hasil.isConfirmed) location.reload();
                 }
             } catch { /* koneksi terputus, coba lagi nanti */ }
-        }, 15000);
+        }, 8000);
     }
 })();

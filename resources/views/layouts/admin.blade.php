@@ -29,7 +29,12 @@
             </a>
             <nav class="nav nav-pills flex-column gap-1">
                 @foreach ($navigasi as [$rute, $pola, $ikon, $label])
-                    <a class="nav-link {{ request()->routeIs($pola) ? 'active' : '' }}" href="{{ route($rute) }}"><i class="bi bi-{{ $ikon }} me-2"></i>{{ $label }}</a>
+                    <a class="nav-link d-flex justify-content-between align-items-center {{ request()->routeIs($pola) ? 'active' : '' }}" href="{{ route($rute) }}">
+                        <span><i class="bi bi-{{ $ikon }} me-2"></i>{{ $label }}</span>
+                        @if ($rute === 'admin.pesanan.index' && $jumlahPesananMenunggu > 0)
+                            <span class="badge rounded-pill text-bg-warning">{{ $jumlahPesananMenunggu }}</span>
+                        @endif
+                    </a>
                 @endforeach
             </nav>
             <hr>
@@ -43,6 +48,7 @@
         </div>
     </aside>
     <main class="flex-grow-1 p-3 p-lg-4 konten-admin">
+        <div id="pantau" data-url="{{ route('admin.cek-baru') }}" data-id="{{ $idPesananTerakhir }}"></div>
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
             <h1 class="h4 fw-bold mb-0">@yield('judul')</h1>
             <div class="d-print-none">@yield('aksi')</div>

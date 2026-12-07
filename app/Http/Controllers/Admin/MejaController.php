@@ -12,7 +12,12 @@ class MejaController extends Controller
 {
     public function index()
     {
-        return view('admin.meja.index', ['meja' => Meja::withCount('pesanan')->orderBy('nomor')->get()]);
+        return view('admin.meja.index', [
+            'meja' => Meja::withCount('pesanan')->orderBy('nomor')->get(),
+            'baseUrlQr' => Meja::dasarUrlQr(),
+            'ipLokal' => Meja::ipLokal(),
+            'pakaiOverride' => session()->has('qr_base_url'),
+        ]);
     }
 
     public function create()
@@ -48,6 +53,50 @@ class MejaController extends Controller
         $meja->delete();
 
         return back()->with('sukses', 'Meja dihapus.');
+    }
+
+    public function barcode(Meja $meja)
+    {
+        return view('admin.meja.barcode', compact('meja'));
+    }
+
+    public function cetakSemua()
+    {
+        return view('admin.meja.cetak-semua', ['meja' => Meja::orderBy('nomor')->get()]);
+    }
+
+    public function unduhBarcode(Meja $meja)
+    {
+        return response($meja->svgQr(400), 200, [
+            'Content-Type' => 'image/svg+xml; charset=utf-8',
+            'Content-Disposition' => 'attachment; filename="barcode-meja-'.$meja->nomor.'.svg"',
+        ]);
+    }
+
+    public function resetQr(Meja $meja)
+    {
+        $meja->update(['kode_qr' => Meja::buatKodeQr()]);
+
+        return back()->with('sukses', "Barcode meja {$meja->nomor} berhasil dibuat ulang.");
+    }
+
+    public function aturBaseUrl(Request $request)
+    {
+        if ($request->boolean('reset') || trim((string) $request->input('base_url')) === '') {
+            session()->forget('qr_base_url');
+
+            return back()->with('sukses', 'URL barcode dikembalikan ke deteksi otomatis.');
+        }
+
+        $data = $request->validate([
+            'base_url' => ['required', 'url:http,https', 'max:150'],
+        ], [
+            'base_url.url' => 'Masukkan URL lengkap dengan http:// atau https:// (contoh: http://10.34.77.49:8000).',
+        ]);
+
+        session(['qr_base_url' => rtrim($data['base_url'], '/')]);
+
+        return back()->with('sukses', 'URL barcode berhasil diperbarui.');
     }
 
     public function penuhkan(Meja $meja)

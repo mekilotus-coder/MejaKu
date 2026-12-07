@@ -9,6 +9,7 @@ use App\Support\Keranjang;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
@@ -36,18 +37,15 @@ class PesananController extends Controller
         ]);
     }
 
-    /** Daftar meja beserta ketersediaannya untuk jadwal yang dipilih (dipanggil via AJAX). */
+    /** Daftar meja beserta ketersediaannya untuk jadwal reservasi yang dipilih (dipanggil via AJAX). */
     public function mejaTersedia(Request $request)
     {
         $data = $request->validate([
-            'tipe' => ['required', 'in:reservasi,di_tempat'],
-            'tanggal' => ['required_if:tipe,reservasi', 'nullable', 'date_format:Y-m-d'],
-            'jam' => ['required_if:tipe,reservasi', 'nullable', 'date_format:H:i'],
+            'tanggal' => ['required', 'date_format:Y-m-d'],
+            'jam' => ['required', 'date_format:H:i'],
         ]);
 
-        $waktu = $data['tipe'] === 'reservasi'
-            ? Carbon::createFromFormat('Y-m-d H:i', $data['tanggal'].' '.$data['jam'])
-            : now();
+        $waktu = Carbon::createFromFormat('Y-m-d H:i', $data['tanggal'].' '.$data['jam']);
 
         $terpakai = Pesanan::bentrok($waktu)->pluck('meja_id')->flip();
 
@@ -91,7 +89,8 @@ class PesananController extends Controller
             }
 
             $pesanan = Pesanan::create([
-                ...$request->safe()->only(['tipe', 'nama', 'no_wa', 'meja_id', 'jumlah_tamu', 'catatan']),
+                ...$request->safe()->only(['nama', 'no_wa', 'meja_id', 'jumlah_tamu', 'catatan']),
+                'tipe' => 'reservasi',
                 'kode' => Pesanan::buatKode(),
                 'waktu' => $waktu,
                 'total' => $baris->sum('subtotal'),
@@ -109,7 +108,7 @@ class PesananController extends Controller
         });
 
         $this->keranjang->kosongkan();
-        session()->forget(['token_pesanan', 'meja_qr']);
+        session()->forget('token_pesanan');
 
         return redirect()->route('pesanan.status', $pesanan)->with('baru', $pesanan->kode);
     }
@@ -153,7 +152,7 @@ class PesananController extends Controller
         $pesanan->update(['bukti_bayar' => $request->file('bukti')->store('bukti', 'local')]);
 
         if ($lama) {
-            \Illuminate\Support\Facades\Storage::disk('local')->delete($lama);
+            Storage::disk('local')->delete($lama);
         }
 
         return back()->with('sukses', 'Bukti bayar berhasil diunggah.');

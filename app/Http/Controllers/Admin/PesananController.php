@@ -22,7 +22,7 @@ class PesananController extends Controller
             'tanggal' => ['nullable', 'date_format:Y-m-d'],
         ]);
 
-        $pesanan = Pesanan::with('meja')
+        $pesanan = Pesanan::with('meja', 'items')
             ->when($filter['cari'] ?? null, fn ($q, $v) => $q->where(fn ($w) => $w
                 ->where('kode', 'like', "%{$v}%")->orWhere('nama', 'like', "%{$v}%")->orWhere('no_wa', 'like', "%{$v}%")))
             ->when($filter['status'] ?? null, fn ($q, $v) => $q->where('status', $v))

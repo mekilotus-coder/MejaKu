@@ -5,8 +5,9 @@
     <div class="container">
         <div class="row align-items-center g-3">
             <div class="col-md-7">
-                <h1 class="display-6 fw-bold">Pesan makanan dan reservasi meja tanpa antre</h1>
-                <p class="lead fs-6">Pilih menu, tentukan meja, lalu bayar tunai atau QRIS di kasir setelah makan. Tidak perlu daftar akun.</p>
+                <span class="badge bg-light text-dark mb-2"><i class="bi bi-calendar-check me-1"></i>Reservasi Meja</span>
+                <h1 class="display-6 fw-bold">Reservasi meja dan pesan menu tanpa antre</h1>
+                <p class="lead fs-6">Pilih menu, tentukan jadwal dan meja, lalu bayar tunai atau QRIS di kasir. Sudah di restoran? <strong>Scan barcode di meja Anda</strong> untuk pesan Makan di Tempat.</p>
                 <a href="#daftar-menu" class="btn btn-light fw-semibold me-2 mb-2">Lihat Menu</a>
                 <a href="{{ route('cek.form') }}" class="btn btn-outline-light mb-2">Cek Pesanan</a>
             </div>

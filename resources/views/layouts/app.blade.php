@@ -10,17 +10,19 @@
             <img src="{{ asset('images/logo.svg') }}" alt="" width="34" height="34"> MejaKu
         </a>
         <div class="d-flex align-items-center gap-2 order-md-2">
-            <a href="{{ route('keranjang.index') }}" class="btn btn-light position-relative" aria-label="Keranjang">
-                <i class="bi bi-bag"></i> <span class="d-none d-sm-inline">Keranjang</span>
-                <span id="badge-keranjang" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-dark {{ $jumlahKeranjang ? '' : 'd-none' }}">{{ $jumlahKeranjang }}</span>
-            </a>
+            @unless (request()->routeIs('makan-ditempat.*'))
+                <a href="{{ route('keranjang.index') }}" class="btn btn-light position-relative" aria-label="Keranjang">
+                    <i class="bi bi-bag"></i> <span class="d-none d-sm-inline">Keranjang</span>
+                    <span id="badge-keranjang" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-dark {{ $jumlahKeranjang ? '' : 'd-none' }}">{{ $jumlahKeranjang }}</span>
+                </a>
+            @endunless
             <button class="navbar-toggler ms-1" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-label="Buka menu">
                 <span class="navbar-toggler-icon"></span>
             </button>
         </div>
         <div class="collapse navbar-collapse order-md-1" id="nav">
             <ul class="navbar-nav ms-md-4">
-                <li class="nav-item"><a class="nav-link {{ request()->routeIs('home') ? 'active' : '' }}" href="{{ route('home') }}">Menu</a></li>
+                <li class="nav-item"><a class="nav-link {{ request()->routeIs('home') ? 'active' : '' }}" href="{{ route('home') }}">Reservasi</a></li>
                 <li class="nav-item"><a class="nav-link {{ request()->routeIs('cek*', 'pesanan.status') ? 'active' : '' }}" href="{{ route('cek.form') }}">Cek Pesanan</a></li>
                 <li class="nav-item"><a class="nav-link" href="{{ route('login') }}">Kasir</a></li>
             </ul>

@@ -18,6 +18,7 @@ class PesananRequest extends FormRequest
     protected function prepareForValidation(): void
     {
         $this->merge([
+            'tipe' => 'reservasi',
             'nama' => trim(preg_replace('/\s+/', ' ', (string) $this->input('nama'))),
             'no_wa' => NomorWa::rapikan($this->input('no_wa')),
         ]);
@@ -26,11 +27,11 @@ class PesananRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'tipe' => ['required', Rule::in(['reservasi', 'di_tempat'])],
+            'tipe' => ['required', Rule::in(['reservasi'])],
             'nama' => ['required', 'string', 'min:3', 'max:60', "regex:/^[\pL .'\-]+$/u"],
             'no_wa' => ['required', 'regex:/^08\d{8,11}$/'],
-            'tanggal' => ['exclude_unless:tipe,reservasi', 'required', 'date_format:Y-m-d'],
-            'jam' => ['exclude_unless:tipe,reservasi', 'required', 'date_format:H:i'],
+            'tanggal' => ['required', 'date_format:Y-m-d'],
+            'jam' => ['required', 'date_format:H:i'],
             'meja_id' => ['required', 'integer', 'exists:meja,id'],
             'jumlah_tamu' => ['required', 'integer', 'min:1', 'max:50'],
             'catatan' => ['nullable', 'string', 'max:255'],
@@ -57,10 +58,6 @@ class PesananRequest extends FormRequest
                 return;
             }
 
-            if ($this->input('tipe') !== 'reservasi') {
-                return;
-            }
-
             if ($waktu->lt(now()->addMinutes(config('resto.min_reservasi_menit')))) {
                 $validator->errors()->add('jam', 'Reservasi minimal '.config('resto.min_reservasi_menit').' menit dari sekarang.');
             } elseif ($waktu->gt(now()->addDays(config('resto.maks_hari_reservasi'))->endOfDay())) {
@@ -71,9 +68,7 @@ class PesananRequest extends FormRequest
 
     public function waktu(): Carbon
     {
-        return $this->input('tipe') === 'reservasi'
-            ? Carbon::createFromFormat('Y-m-d H:i', $this->input('tanggal').' '.$this->input('jam'))->startOfMinute()
-            : now()->startOfMinute();
+        return Carbon::createFromFormat('Y-m-d H:i', $this->input('tanggal').' '.$this->input('jam'))->startOfMinute();
     }
 
     public function messages(): array

@@ -2,13 +2,13 @@
     'use strict';
 
     const form = document.getElementById('form-pesan');
+    if (!form) return;
+
     const el = (id) => document.getElementById(id);
     const info = el('info-meja');
     const mejaInput = [...form.querySelectorAll('.pilih-meja')];
     const kosong = {};
     let urutan = 0;
-
-    const tipe = () => form.querySelector('[name=tipe]:checked').value;
 
     function terapkan() {
         const tamu = parseInt(el('jumlah_tamu').value, 10) || 1;
@@ -26,17 +26,16 @@
     }
 
     async function muatMeja() {
-        const params = new URLSearchParams({ tipe: tipe() });
-        if (tipe() === 'reservasi') {
-            if (!el('tanggal').value || !el('jam').value) {
-                Object.keys(kosong).forEach((k) => delete kosong[k]);
-                terapkan();
-                info.textContent = 'Isi tanggal dan jam untuk melihat meja kosong';
-                return;
-            }
-            params.set('tanggal', el('tanggal').value);
-            params.set('jam', el('jam').value);
+        if (!el('tanggal').value || !el('jam').value) {
+            Object.keys(kosong).forEach((k) => delete kosong[k]);
+            terapkan();
+            info.textContent = 'Isi tanggal dan jam untuk melihat meja kosong';
+            return;
         }
+        const params = new URLSearchParams({
+            tanggal: el('tanggal').value,
+            jam: el('jam').value,
+        });
         const nomor = ++urutan;
         info.textContent = 'Memeriksa meja...';
         try {
@@ -51,16 +50,6 @@
         }
     }
 
-    function aturTipe() {
-        const reservasi = tipe() === 'reservasi';
-        form.querySelectorAll('.isian-jadwal').forEach((blok) => {
-            blok.classList.toggle('d-none', !reservasi);
-            blok.querySelector('input').disabled = !reservasi;
-        });
-        muatMeja();
-    }
-
-    form.querySelectorAll('[name=tipe]').forEach((r) => r.addEventListener('change', aturTipe));
     el('tanggal').addEventListener('change', muatMeja);
     el('jam').addEventListener('change', muatMeja);
     el('jumlah_tamu').addEventListener('input', terapkan);
@@ -71,7 +60,7 @@
         e.target.value = v.slice(0, 13);
     });
 
-    // validasi dan ringkasan sebelum kirim (fase capture agar berjalan lebih dulu)
+    // validasi dan ringkasan sebelum kirim
     let disetujui = false;
     form.addEventListener('submit', (e) => {
         if (disetujui) return;
@@ -84,10 +73,10 @@
             return;
         }
         const aman = (s) => s.replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
-        const jadwal = tipe() === 'reservasi' ? el('tanggal').value.split('-').reverse().join('/') + ' pukul ' + el('jam').value : 'Sekarang';
+        const jadwal = el('tanggal').value.split('-').reverse().join('/') + ' pukul ' + el('jam').value;
         const nomorMeja = meja.nextElementSibling.querySelector('strong').textContent;
         Swal.fire({
-            title: 'Data sudah benar?', icon: 'question',
+            title: 'Data reservasi sudah benar?', icon: 'question',
             html: 'Nama: <b>' + aman(el('nama').value) + '</b><br>WhatsApp: <b>' + aman(el('no_wa').value) + '</b><br>Jadwal: <b>' + jadwal + '</b><br>Meja: <b>' + aman(nomorMeja) + '</b>',
             showCancelButton: true, confirmButtonText: 'Ya, kirim', cancelButtonText: 'Periksa lagi', confirmButtonColor: MejaKu.warna, reverseButtons: true,
         }).then((h) => {
@@ -97,5 +86,5 @@
         });
     });
 
-    aturTipe();
+    muatMeja();
 })();

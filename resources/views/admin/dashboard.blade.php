@@ -4,7 +4,6 @@
     <span class="text-muted small">{{ now()->translatedFormat('l, d F Y') }}</span>
 @endsection
 @section('konten')
-<div id="pantau" data-url="{{ route('admin.cek-baru') }}" data-id="{{ $idTerakhir }}"></div>
 <div class="row g-3 mb-4">
     @foreach ([['Penjualan hari ini', rupiah($penjualanHariIni), 'cash-stack', 'success'], ['Menunggu konfirmasi', $jumlahMenunggu, 'hourglass-split', 'warning'], ['Belum dibayar', $jumlahBelumBayar, 'wallet2', 'danger'], ['Meja terisi', $meja->where('status', 'penuh')->count().' / '.$meja->count(), 'grid-3x3-gap', 'primary']] as [$label, $nilai, $ikon, $warna])
         <div class="col-6 col-xl-3">
@@ -43,9 +42,16 @@
     </div>
 </div>
 
-@foreach ([['Menunggu Konfirmasi', $menunggu], ['Pesanan Diterima (hari ini dan besok)', $berjalan]] as [$judul, $daftar])
+@foreach ([
+    ['Pesanan Makan di Tempat (Scan Barcode)', $menungguDiTempat, 'qr-code-scan'],
+    ['Reservasi Menunggu Konfirmasi', $menungguReservasi, 'calendar-check'],
+    ['Pesanan Diterima (hari ini dan besok)', $berjalan, 'check2-circle'],
+] as [$judul, $daftar, $ikon])
     <div class="card mb-4">
-        <div class="card-header bg-white fw-bold">{{ $judul }} <span class="badge text-bg-secondary">{{ $daftar->count() }}</span></div>
+        <div class="card-header bg-white fw-bold d-flex align-items-center justify-content-between">
+            <span><i class="bi bi-{{ $ikon }} me-2 text-brand"></i>{{ $judul }}</span>
+            <span class="badge text-bg-{{ $daftar->isNotEmpty() && $loop->first ? 'danger' : 'secondary' }}">{{ $daftar->count() }}</span>
+        </div>
         @include('admin.pesanan.tabel', ['daftar' => $daftar])
     </div>
 @endforeach

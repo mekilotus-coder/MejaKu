@@ -58,3 +58,10 @@ body { background: var(--krem); }
 }
 .btn-check:not(:checked):not(:disabled) + .btn-meja:hover { background: #e8f5ee; color: #146c43; border-color: #198754; }
 .btn-check:checked + .btn-meja:hover { background: #157347; color: #fff; }
+.dinein-layout { display: flex; flex-direction: column; gap: 1rem; }
+@media (min-width: 992px) {
+    .dinein-layout { display: grid; grid-template-columns: minmax(0, 1fr) 370px; gap: 1.5rem; align-items: start; }
+    .dinein-tamu { grid-column: 1; grid-row: 1; }
+    .dinein-menu { grid-column: 1; grid-row: 2; }
+    .dinein-keranjang { grid-column: 2; grid-row: 1 / span 2; position: sticky; top: 5rem; }
+}

@@ -5,4 +5,4 @@
 <link rel="icon" href="{{ asset('images/logo.svg') }}" type="image/svg+xml">
 <link rel="stylesheet" href="{{ asset('assets/vendor/bootstrap.min.css') }}">
 <link rel="stylesheet" href="{{ asset('assets/vendor/bootstrap-icons.min.css') }}">
-<link rel="stylesheet" href="{{ asset('assets/css/app.css') }}?v=1">
+<link rel="stylesheet" href="{{ asset('assets/css/app.css') }}?v=2">

@@ -1,27 +1,23 @@
 @extends('layouts.app')
-@section('judul', 'Isi Data Pesanan')
+@section('judul', 'Isi Data Reservasi')
 @section('konten')
 @php
-    $tipe = old('tipe', session('meja_qr') ? 'di_tempat' : 'reservasi');
-    $mejaDipilih = (int) old('meja_id', session('meja_qr'));
+    $mejaDipilih = (int) old('meja_id');
 @endphp
 <div class="container py-4">
     @include('pelanggan.langkah', ['aktif' => 2])
     <form method="post" action="{{ route('pesanan.simpan') }}" id="form-pesan" novalidate data-url-meja="{{ route('meja.tersedia') }}">
         @csrf
         <input type="hidden" name="token" value="{{ $token }}">
+        <input type="hidden" name="tipe" value="reservasi">
         <div class="row g-4">
             <div class="col-lg-8">
-                <div class="card card-body mb-3">
-                    <h2 class="h6 fw-bold">Jenis pesanan</h2>
-                    <div class="row g-2">
-                        @foreach (['reservasi' => ['calendar-check', 'Reservasi', 'Booking meja untuk nanti'], 'di_tempat' => ['shop', 'Makan di Tempat', 'Saya sudah ada di resto']] as $nilai => [$ikon, $label, $ket])
-                            <div class="col-6">
-                                <input type="radio" class="btn-check" name="tipe" id="tipe-{{ $nilai }}" value="{{ $nilai }}" @checked($tipe === $nilai)>
-                                <label class="btn btn-outline-brand w-100 h-100 py-3" for="tipe-{{ $nilai }}"><i class="bi bi-{{ $ikon }} fs-4 d-block"></i><strong>{{ $label }}</strong><small class="d-block">{{ $ket }}</small></label>
-                            </div>
-                        @endforeach
+                <div class="card card-body mb-3 d-flex flex-row align-items-center justify-content-between flex-wrap gap-2">
+                    <div>
+                        <span class="badge text-bg-light border text-brand mb-1"><i class="bi bi-calendar-check me-1"></i>Reservasi Meja</span>
+                        <h1 class="h6 fw-bold mb-0">Lengkapi data dan jadwal kedatangan Anda</h1>
                     </div>
+                    <small class="text-muted">Makan di tempat? Scan barcode di meja Anda.</small>
                 </div>
 
                 <div class="card card-body mb-3">

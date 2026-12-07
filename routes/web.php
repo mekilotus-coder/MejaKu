@@ -2,12 +2,19 @@
 
 use App\Http\Controllers\Admin;
 use App\Http\Controllers\KeranjangController;
+use App\Http\Controllers\MakanDiTempatController;
 use App\Http\Controllers\MenuController;
 use App\Http\Controllers\PesananController;
 use Illuminate\Support\Facades\Route;
 
-/* Pelanggan (tanpa login) */
+/* Pelanggan - Reservasi (tanpa login) */
 Route::get('/', [MenuController::class, 'index'])->name('home');
+
+/* Pelanggan - Makan di Tempat via scan barcode/QR meja */
+Route::controller(MakanDiTempatController::class)->prefix('meja')->name('makan-ditempat.')->group(function () {
+    Route::get('{meja:kode_qr}', 'tampil')->name('tampil');
+    Route::post('{meja:kode_qr}', 'simpan')->name('simpan')->middleware('throttle:10,1,dinein')->block(10, 10);
+});
 
 Route::controller(KeranjangController::class)->prefix('keranjang')->name('keranjang.')->group(function () {
     Route::get('/', 'index')->name('index');
@@ -58,7 +65,12 @@ Route::middleware('auth')->prefix('admin')->group(function () {
         Route::resource('menu', Admin\MenuController::class)->except('show');
         Route::post('menu/{menu}/toggle', [Admin\MenuController::class, 'toggle'])->name('menu.toggle');
 
+        Route::get('meja/barcode', [Admin\MejaController::class, 'cetakSemua'])->name('meja.cetak-semua');
+        Route::post('meja/base-url', [Admin\MejaController::class, 'aturBaseUrl'])->name('meja.base-url');
         Route::resource('meja', Admin\MejaController::class)->except('show')->parameters(['meja' => 'meja']);
+        Route::get('meja/{meja}/barcode', [Admin\MejaController::class, 'barcode'])->name('meja.barcode');
+        Route::get('meja/{meja}/barcode/unduh', [Admin\MejaController::class, 'unduhBarcode'])->name('meja.unduh-barcode');
+        Route::post('meja/{meja}/reset-qr', [Admin\MejaController::class, 'resetQr'])->name('meja.reset-qr');
         Route::post('meja/{meja}/kosongkan', [Admin\MejaController::class, 'kosongkan'])->name('meja.kosongkan');
         Route::post('meja/{meja}/penuhkan', [Admin\MejaController::class, 'penuhkan'])->name('meja.penuhkan');
 

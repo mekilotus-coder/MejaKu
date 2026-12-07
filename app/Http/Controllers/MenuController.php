@@ -10,10 +10,10 @@ class MenuController extends Controller
 {
     public function index(Request $request)
     {
-        // QR di meja bisa diarahkan ke /?meja=A1 agar meja terpilih otomatis
+        // Tautan lama /?meja=A1 diarahkan ke halaman terpisah Makan di Tempat sesuai QR meja
         if ($request->filled('meja') && is_string($request->query('meja'))) {
             if ($meja = Meja::where('nomor', $request->query('meja'))->first()) {
-                session(['meja_qr' => $meja->id]);
+                return redirect()->route('makan-ditempat.tampil', $meja->kode_qr);
             }
         }
 

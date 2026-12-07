@@ -10,14 +10,19 @@ class DashboardController extends Controller
 {
     public function index()
     {
+        $menunggu = Pesanan::with('meja', 'items')
+            ->where('status', 'menunggu')
+            ->orderBy('waktu')
+            ->get();
+
         return view('admin.dashboard', [
             'penjualanHariIni' => Pesanan::where('pembayaran', 'lunas')->whereDate('dibayar_pada', today())->sum('total'),
-            'jumlahMenunggu' => Pesanan::where('status', 'menunggu')->count(),
+            'jumlahMenunggu' => $menunggu->count(),
             'jumlahBelumBayar' => Pesanan::where('status', 'diterima')->where('pembayaran', 'belum_dibayar')->count(),
             'meja' => Meja::with('pesananDuduk')->orderBy('nomor')->get(),
-            'menunggu' => Pesanan::with('meja')->where('status', 'menunggu')->orderBy('waktu')->get(),
-            'berjalan' => Pesanan::with('meja')->where('status', 'diterima')->where('waktu', '<', today()->addDays(2))->orderBy('waktu')->get(),
-            'idTerakhir' => (int) Pesanan::max('id'),
+            'menungguDiTempat' => $menunggu->where('tipe', 'di_tempat')->values(),
+            'menungguReservasi' => $menunggu->where('tipe', 'reservasi')->values(),
+            'berjalan' => Pesanan::with('meja', 'items')->where('status', 'diterima')->where('waktu', '<', today()->addDays(2))->orderBy('waktu')->get(),
         ]);
     }
 
